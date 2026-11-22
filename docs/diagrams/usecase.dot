@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=LR; graph [fontname="Arial", nodesep=0.25, ranksep=0.9, bgcolor=white];
+  node [fontname="Arial", fontsize=12]; edge [color="#555555", arrowhead=none];
+  creator [label="«actor»\nCreator", shape=box, style=rounded, fontsize=13];
+  brand [label="«actor»\nBrand", shape=box, style=rounded, fontsize=13];
+  ig [label="Instagram API\n(external system)", shape=box, style="rounded,filled", fillcolor="#f5f5f5"];
+  llm [label="Groq LLM\n(external system)", shape=box, style="rounded,filled", fillcolor="#f5f5f5"];
+  subgraph cluster_s { label="Signl"; fontname="Arial"; fontsize=14; style=rounded; color="#c2185b";
+    node [shape=ellipse, style=filled, fillcolor="#fce4ec", color="#c2185b"];
+    login [label="Log in with Instagram"];
+    dash [label="View dashboard + insights"];
+    cap [label="Get captions + hashtags"];
+    check [label="Check a post before posting"];
+    plan [label="Plan posts on calendar"];
+    chat [label="Ask the chat assistant"];
+    apply [label="Apply to matched brands"];
+    fc [label="See growth forecast"];
+    cover [label="Score cover images"];
+    mem [label="Inspect / correct memory"];
+    find [label="Find creators by niche fit"];
+    review [label="Review + rate applicants"];
+  }
+  creator -> {login dash cap check plan chat apply fc cover mem};
+  brand -> {login dash cap chat find review};
+  {login dash} -> ig;
+  {cap chat} -> llm;
+}

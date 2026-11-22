@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor C as Creator
+    participant W as React website
+    participant A as Flask API
+    participant I as Instagram API
+    participant D as SQLite database
+    participant M as Models + agent
+    C->>W: Log in with Instagram
+    W->>A: POST /api/auth/token-login
+    A->>I: GET profile (followers, picture)
+    I-->>A: profile
+    A->>I: GET media + insights (newest 100 posts)
+    I-->>A: posts with reach, saves, shares
+    A->>I: GET daily followers and reach (30 days)
+    I-->>A: daily values
+    A->>D: save user, posts, snapshots, images
+    A->>M: classify posts, train models, run agent
+    M->>D: write beliefs to memory, log actions
+    A-->>W: user + sync result
+    W-->>C: Dashboard with insights

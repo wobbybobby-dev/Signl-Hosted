@@ -1,0 +1,20 @@
+flowchart TD
+    S([Daily job or user login]) --> A[Sync new posts and metrics from Instagram]
+    A --> B[Classify content type and hooks]
+    B --> C{Enough posts?<br/>40 or more}
+    C -- yes --> D[Train personal model]
+    C -- no --> E[Use model pooled from peers<br/>in the same categories]
+    D --> F[Compare last posts:<br/>predicted vs actual]
+    E --> F
+    F --> G[Update track record]
+    G --> H{Pattern holds?<br/>enough evidence}
+    H -- yes --> I[Write or strengthen a belief in memory]
+    H -- no --> J[Lower its confidence]
+    I --> K{Did the user correct<br/>this belief before?}
+    K -- yes --> L1[Keep the user's correction,<br/>never overwrite it]
+    K -- no --> L2[Save belief with<br/>evidence + source]
+    J --> M
+    L1 --> M
+    L2 --> M[Rebuild suggestions: best time,<br/>format, plan ideas, brand matches]
+    M --> N[Log what changed and why]
+    N --> E2([Wait for next day])

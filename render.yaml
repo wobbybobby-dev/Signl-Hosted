@@ -1,0 +1,52 @@
+# Render blueprint: web app + Postgres + two cron jobs.
+# Put your IG_* and LLM keys in the "signl-env" environment group in the Render dashboard.
+envVarGroups:
+  - name: signl-env
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+
+services:
+  - type: web
+    name: signl
+    runtime: python
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && gunicorn wsgi:app --bind 0.0.0.0:$PORT --timeout 60
+    envVars:
+      - fromGroup: signl-env
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: signl-db
+          property: connectionString
+
+  - type: cron
+    name: signl-hourly-snapshots
+    runtime: python
+    schedule: "5 * * * *"
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python jobs.py hourly
+    envVars:
+      - fromGroup: signl-env
+      - key: DATABASE_URL
+        fromDatabase:
+          name: signl-db
+          property: connectionString
+
+  - type: cron
+    name: signl-daily-sync
+    runtime: python
+    schedule: "30 0 * * *"
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python jobs.py daily
+    envVars:
+      - fromGroup: signl-env
+      - key: DATABASE_URL
+        fromDatabase:
+          name: signl-db
+          property: connectionString
+
+databases:
+  - name: signl-db
+    plan: free

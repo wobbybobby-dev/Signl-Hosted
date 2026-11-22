@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Client["Client: any browser, laptop or phone"]
+      UI["React website<br/>Home · Create · Apply · Plan · Chat"]
+    end
+    subgraph Server["Server: Python Flask"]
+      API["REST API<br/>61 routes, session login"]
+      SYNC["Instagram sync<br/>+ image cache"]
+      ML["Models<br/>predictor · classifier · shrinkage<br/>forecast LSTM · cover CNN · matching"]
+      AG["Agent + memory"]
+      JOB["Scheduled jobs<br/>hourly / daily"]
+    end
+    DB[("SQLite database")]
+    IG["Instagram API<br/>Instagram Login"]
+    LLM["Groq LLM<br/>gpt-oss-120b"]
+    UI <-->|JSON over HTTPS| API
+    API --> SYNC --> IG
+    JOB --> SYNC
+    SYNC --> DB
+    API --> ML
+    ML <--> DB
+    AG <--> DB
+    API --> AG
+    API -->|captions, chat| LLM

@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=TB; graph [fontname="Arial", bgcolor=white, nodesep=0.5, ranksep=0.6];
+  node [fontname="Arial", fontsize=11]; edge [fontname="Arial", fontsize=9, color="#555555"];
+  i [label="Instagram API", shape=box, style=filled, fillcolor="#f5f5f5"];
+  u [label="Creator / Brand", shape=box, style=filled, fillcolor="#f5f5f5"];
+  node [shape=circle, style=filled, fillcolor="#fce4ec", color="#c2185b", width=1.2, fixedsize=true];
+  p1 [label="1.0\nSync\ndata"]; p2 [label="2.0\nAnalyse\n+ train"]; p3 [label="3.0\nSuggest"];
+  p4 [label="4.0\nMeasure\noutcome"]; p5 [label="5.0\nUpdate\nmemory"]; p6 [label="6.0\nMatch\nbrands"];
+  node [shape=record, style=filled, fillcolor="#ffffff", color="#555555", fixedsize=false, width=0];
+  d1 [label="<l>D1 | Posts + snapshots"]; d2 [label="<l>D2 | Models"]; d3 [label="<l>D3 | Memory"]; d4 [label="<l>D4 | Applications"];
+  i -> p1 [label="posts, insights"]; p1 -> d1 [label="store"];
+  d1 -> p2 [label="history"]; p2 -> d2 [label="trained models"];
+  d2 -> p3; d3 -> p3 [label="beliefs,\ncorrections"]; p3 -> u [label="suggestions + why"];
+  u -> p4 [label="publishes post"]; d1 -> p4 [label="actual metrics"]; d2 -> p4 [label="prediction"];
+  p4 -> p5 [label="error, patterns"]; u -> p5 [label="corrections"]; p5 -> d3;
+  d1 -> p6 [label="captions,\nengagement"]; u -> p6 [label="brief / apply"]; p6 -> d4; d4 -> u [label="status, ratings"];
+}
