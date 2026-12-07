@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* night stage: deep plum, lit by the Instagram gradient */
+  --color-surface: #140b1f;
+  --color-panel: #1e1430;
+  --color-line: #33264a;
+  --color-ink: #f6f0fb;
+  --color-ink-2: #c3b7d3;
+  --color-ink-3: #968ba8;
+  --color-accent: #ff6eb4;
+  --color-accent-soft: rgba(255, 110, 180, 0.14);
+  --color-blue: #7aa7ff;
+  --color-good: #5ee59a;
+  --color-good-soft: rgba(94, 229, 154, 0.13);
+  --color-bad: #ff8a7a;
+  --color-bad-soft: rgba(255, 138, 122, 0.13);
+  --color-warn: #ffc95c;
+  --color-warn-soft: rgba(255, 201, 92, 0.13);
+}
+
+html { color-scheme: dark; }
+body {
+  @apply bg-surface text-ink antialiased;
+  background-color: #140b1f;
+  background-image:
+    radial-gradient(60rem 28rem at 15% -8rem, rgba(245, 133, 41, 0.22), transparent 60%),
+    radial-gradient(50rem 26rem at 85% -6rem, rgba(221, 42, 123, 0.26), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 115%, rgba(81, 91, 212, 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.tabular-nums { font-family: var(--font-display); }
+::selection { background: rgba(255, 110, 180, 0.35); }
+:focus-visible { outline: 2px solid #ff6eb4; outline-offset: 2px; }
+
+@utility card {
+  @apply border rounded-2xl;
+  background: linear-gradient(180deg, rgba(40, 27, 61, 0.78), rgba(28, 19, 44, 0.78));
+  border-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+@utility grad {
+  background-image: linear-gradient(90deg, #f58529, #dd2a7b 45%, #8134af);
+}
+@utility grad-btn {
+  @apply btn text-white;
+  background-image: linear-gradient(90deg, #b5307a, #8134af, #dd2a7b, #b5307a);
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 4px 14px -6px rgba(181, 48, 122, 0.55);
+  transition: background-position 0.6s ease, transform 0.15s ease, box-shadow 0.25s ease, opacity 0.2s;
+}
+@utility why {
+  @apply rounded-lg px-3 py-2 text-xs text-ink-2;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 2px solid #ff6eb4;
+}
+@utility inverse {
+  background: #f6f0fb;
+  color: #1c1128;
+}
+@utility glow {
+  box-shadow: 0 0 0 1px rgba(255, 110, 180, 0.25), 0 18px 50px -18px rgba(221, 42, 123, 0.55);
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+  -webkit-tap-highlight-color: transparent;
+}
+@utility btn-primary {
+  @apply btn;
+  background: #f6f0fb;
+  color: #1c1128;
+}
+@utility btn-ghost {
+  @apply btn border text-ink;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+@utility input {
+  @apply w-full rounded-lg border px-3 py-2 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/25;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(10, 5, 18, 0.45);
+}
+@utility label {
+  @apply block text-xs font-medium text-ink-2 mb-1;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes bubble-in-right {
+  from { opacity: 0; transform: translateX(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bubble-in-left {
+  from { opacity: 0; transform: translateX(-18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes underline-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* page change */
+.page-enter { animation: fade-in 0.35s ease both; }
+
+/* children of a screen rise in one after another */
+.stagger > * { animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.10s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.30s; }
+.stagger > *:nth-child(9) { animation-delay: 0.34s; }
+.stagger > *:nth-child(10) { animation-delay: 0.38s; }
+.stagger > *:nth-child(n + 11) { animation-delay: 0.42s; }
+
+.rise { animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pop { animation: pop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bar-grow { transform-origin: left center; animation: grow-x 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bar-grow-y { transform-origin: bottom center; animation: grow-y 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.underline-in { transform-origin: center; animation: underline-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bubble-right { animation: bubble-in-right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bubble-left { animation: bubble-in-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast { animation: toast-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* lift on hover for anything clickable that looks like a card */
+a.card:hover, button.card:hover, .card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(255, 110, 180, 0.22), 0 20px 40px -20px rgba(221, 42, 123, 0.55);
+  border-color: rgba(255, 110, 180, 0.3);
+}
+a.card:active, button.card:active, .card-hover:active { transform: translateY(0) scale(0.99); }
+
+.grad-btn:hover:not(:disabled) { background-position: 100% 50%; box-shadow: 0 10px 28px -8px rgba(221, 42, 123, 0.7); }
+.btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); }
+input::placeholder, textarea::placeholder { color: #8a7f9c; }
+select option { background: #1e1430; color: #f6f0fb; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
+/* the slowly turning Instagram ring around avatars */
+.ring-spin { position: relative; }
+.ring-spin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #feda75, #f58529, #dd2a7b, #8134af, #515bd4, #feda75);
+  animation: spin-slow 6s linear infinite;
+}
+.ring-spin > * { position: relative; }
+
+.grad-text {
+  background-image: linear-gradient(90deg, #f58529, #dd2a7b, #8134af, #515bd4, #f58529);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite;
+}
+
+/* loading placeholders */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.10) 160px, rgba(255,255,255,0.04) 320px);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 12px;
+}
+
+.typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #ff6eb4; animation: typing 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* same rise-in for pages built from a single wrapper div */
+.stagger-deep > * > * { animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.stagger-deep > * > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger-deep > * > *:nth-child(2) { animation-delay: 0.07s; }
+.stagger-deep > * > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger-deep > * > *:nth-child(4) { animation-delay: 0.17s; }
+.stagger-deep > * > *:nth-child(5) { animation-delay: 0.22s; }
+.stagger-deep > * > *:nth-child(6) { animation-delay: 0.27s; }
+.stagger-deep > * > *:nth-child(7) { animation-delay: 0.32s; }
+.stagger-deep > * > *:nth-child(8) { animation-delay: 0.37s; }
+.stagger-deep > * > *:nth-child(n + 9) { animation-delay: 0.4s; }
+
+/* motion is on by default; Settings > Animations can turn it off (stored per browser) */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* glowing big numbers */
+.num-glow { text-shadow: 0 0 24px rgba(255, 110, 180, 0.35); }
+
+/* a soft light that drifts behind hero blocks */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -10px) scale(1.08); }
+}
+.aurora { position: relative; overflow: hidden; }
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 70%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(221, 42, 123, 0.35), transparent 70%);
+  animation: drift 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -50% -15%;
+  width: 60%;
+  height: 140%;
+  background: radial-gradient(closest-side, rgba(245, 133, 41, 0.22), transparent 70%);
+  animation: drift 11s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+.aurora > * { position: relative; z-index: 1; }

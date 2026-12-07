@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR; graph [fontname="Arial", bgcolor=white, nodesep=0.6, ranksep=1.2];
+  node [fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=10, color="#555555"];
+  c [label="Creator", shape=box, style=filled, fillcolor="#f5f5f5"];
+  b [label="Brand", shape=box, style=filled, fillcolor="#f5f5f5"];
+  i [label="Instagram API", shape=box, style=filled, fillcolor="#f5f5f5"];
+  l [label="LLM service", shape=box, style=filled, fillcolor="#f5f5f5"];
+  s [label="0\nSignl\nsystem", shape=circle, style=filled, fillcolor="#fce4ec", color="#c2185b", width=1.6];
+  c -> s [label="login, drafts,\nplans, questions,\ncorrections"];
+  s -> c [label="insights, scores,\nforecast, replies"];
+  b -> s [label="brief, decisions,\nratings"];
+  s -> b [label="ranked creators,\napplications"];
+  i -> s [label="profile, posts,\ninsights"];
+  s -> l [label="prompt + facts"];
+  l -> s [label="caption / reply text"];
+}

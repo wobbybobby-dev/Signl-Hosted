@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor C as Creator
+    participant W as React website
+    participant A as Flask API
+    participant P as Predictor
+    participant D as SQLite database
+    participant J as Hourly job
+    C->>W: Write draft, pick day, time, format
+    W->>A: POST /api/account/review
+    A->>D: load this account's posts
+    A->>P: predict reach, saves, shares vs usual
+    P-->>A: score 0-100, confidence, fixes
+    A-->>W: verdict + why + fixes
+    W-->>C: "Post Thursday 7 pm as a carousel"
+    C->>C: Publishes on Instagram
+    J->>D: hourly snapshot of the new post
+    J->>P: compare actual with prediction
+    P->>D: track record + memory updated
+    W-->>C: Post analysis: predicted vs actual

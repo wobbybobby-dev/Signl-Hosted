@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+.pytest_cache/
+backend/instance/
+backend/media/
+backend/analysis_output/

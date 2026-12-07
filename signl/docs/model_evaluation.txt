@@ -1,0 +1,39 @@
+== Content-type classifier (TF-IDF + logistic regression, weakly supervised)
+   posts: 685  | rule-labelled (training set): 487  | no rule matched: 198
+   accuracy, all posts:          76.6%
+   accuracy, rule-labelled:      97.5%
+   accuracy, NO keyword match:   25.3%   <- generalisation beyond the rules
+   chance level (7 classes):    14.3%
+   most common confusions: story->tutorial (28), list->tutorial (28), humor->tutorial (17)
+
+== Performance predictor (gradient boosting, per metric, time-based split)
+   Platform-wide model, 685 posts. Error on the newest 137 posts: reach ±29% (baseline ±35%), saves ±39% (baseline ±53%), shares ±38% (baseline ±53%).
+   @stagelight.sessions: Personal model, 86 posts. Error on the newest 18 posts: reach ±27% (baseline ±34%), saves ±42% (baseline ±65%), shares ±35% (baseline ±69%).
+   @spiceroute.kitchen: Personal model, 80 posts. Error on the newest 16 posts: reach ±24% (baseline ±30%), saves ±38% (baseline ±53%), shares ±30% (baseline ±41%).
+   @liftwith.meera: Personal model, 60 posts. Error on the newest 12 posts: reach ±23% (baseline ±21%), saves ±49% (baseline ±35%), shares ±36% (baseline ±33%).
+
+== Best-time recovery (hidden best day/window in the demo generator)
+   @stagelight.sessions    hidden Thu 18-21h, Fri 18-21h       top-3 found: Thu 6pm–9pm, Tue 6pm–9pm, Tue 9am–12pm  OK  (86 posts)
+   @spiceroute.kitchen     hidden Sat 12-15h, Fri 18-21h       top-3 found: Sun 6pm–9pm, Thu 6pm–9pm, Fri 6pm–9pm  OK  (80 posts)
+   @tiffin.tales           hidden Wed 12-15h                   top-3 found: Sun 6pm–9pm, Sun 9pm–12am, Mon 12pm–3pm  --  (30 posts)
+   @liftwith.meera         hidden Mon 6-9h, Wed 18-21h         top-3 found: Tue 9pm–12am, Tue 6pm–9pm, Tue 6am–9am  --  (60 posts)
+   @bytesized.dev          hidden Tue 21-24h, Sat 9-12h        top-3 found: Tue 9pm–12am, Mon 9am–12pm, Wed 9pm–12am  OK  (65 posts)
+   @thrift.and.thread      hidden Sun 15-18h                   top-3 found: Tue 9am–12pm, Tue 3pm–6pm, Sun 6pm–9pm  --  (50 posts)
+   @offbeat.trails         hidden Fri 18-21h                   top-3 found: Mon 6pm–9pm, Thu 6pm–9pm, Wed 6pm–9pm  --  (45 posts)
+   @clutch.kid.plays       hidden Sat 21-24h                   top-3 found: Sat 9pm–12am, Fri 9pm–12am, Sun 9pm–12am  OK  (55 posts)
+   @dewdrop.skin           hidden Sun 9-12h                    top-3 found: Fri 9am–12pm, Tue 9pm–12am, Tue 9am–12pm  --  (40 posts)
+   @raag.room              hidden Fri 18-21h, Sat 21-24h       top-3 found: Sun 9pm–12am, Wed 6pm–9pm, Sat 9pm–12am  OK  (48 posts)
+   @basement.beats         hidden Thu 18-21h                   top-3 found: Sat 9pm–12am, Sat 6pm–9pm, Sat 12pm–3pm  --  (40 posts)
+   @notes.by.aarav         hidden Mon 21-24h                   top-3 found: Sat 9pm–12am, Tue 9pm–12am, Sat 9am–12pm  --  (8 posts)
+   @kettleandcrumb         hidden Sat 12-15h                   top-3 found: Wed 6am–9am, Tue 6am–9am, Sat 6am–9am  --  (25 posts)
+   @stride.labs            hidden Tue 6-9h                     top-3 found: Mon 6am–9am, Fri 6am–9am, Mon 9pm–12am  --  (20 posts)
+   @fretline.strings       hidden Fri 18-21h                   top-3 found: Mon 6pm–9pm, Wed 6pm–9pm, Fri 6pm–9pm  OK  (15 posts)
+   @brewhouse.social       hidden Sat 18-21h                   top-3 found: Sat 9pm–12am, Sun 9pm–12am, Tue 9pm–12am  --  (18 posts)
+   recovered for 6/16 accounts
+
+== Growth forecast (backtest: last 7 days hidden)
+   accounts: 16  | followers winner counts: {'trend': 6, 'lstm': 5, 'naive': 5}  | reach winner counts: {'lstm': 8, 'trend': 5, 'naive': 3}
+   followers: beat the recent-average baseline on 11/16 accounts
+   mean 7-day follower error, lstm  : 0.33% of followers
+   mean 7-day follower error, naive : 0.29% of followers
+   mean 7-day follower error, trend : 0.28% of followers

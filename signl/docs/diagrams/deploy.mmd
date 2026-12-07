@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph U["User device"]
+      B["Web browser"]
+    end
+    subgraph H["Host machine / cloud VM"]
+      N["Vite build<br/>static files"]
+      F["Flask app<br/>wsgi.py"]
+      J["jobs.py<br/>cron / Task Scheduler"]
+      S[("signl.db<br/>SQLite")]
+      MD["media/<br/>avatars, covers"]
+      E[".env<br/>keys + tokens"]
+    end
+    subgraph X["External services"]
+      I["graph.instagram.com"]
+      G["api.groq.com"]
+    end
+    B -->|"HTTPS: pages and /api calls"| F
+    F -->|serves| N
+    F --> S
+    F --> MD
+    F -.reads.-> E
+    J --> F
+    F --> I
+    F --> G

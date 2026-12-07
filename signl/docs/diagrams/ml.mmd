@@ -1,0 +1,15 @@
+flowchart TB
+    A[(Posts + metrics<br/>SQLite)] --> B[Clean + join<br/>pandas]
+    B --> C[Targets:<br/>log metric / usual]
+    B --> D[Features:<br/>time, format, caption,<br/>hooks, content type]
+    C --> E[Time-based split<br/>oldest 80% train,<br/>newest 20% test]
+    D --> E
+    E --> F[Train<br/>gradient boosting]
+    E --> G[Baseline:<br/>predict the usual]
+    F --> H{Beats<br/>baseline?}
+    G --> H
+    H -- yes --> I[Serve: score,<br/>confidence High/Med]
+    H -- no --> J[Serve with<br/>Low confidence]
+    I --> K[Predicted vs actual<br/>after posting]
+    J --> K
+    K --> A

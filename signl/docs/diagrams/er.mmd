@@ -1,0 +1,88 @@
+erDiagram
+    USER ||--o{ POST : publishes
+    USER ||--o{ ACCOUNT_SNAPSHOT : "has daily"
+    USER ||--o| AUDIENCE : has
+    USER ||--o{ PLAN_ITEM : plans
+    USER ||--o{ MEMORY : "is remembered by"
+    USER ||--o{ FEEDBACK : gives
+    USER ||--o{ ACTION_LOG : "is logged in"
+    POST ||--o{ POST_SNAPSHOT : "measured hourly"
+    USER ||--o{ APPLICATION : "creator applies"
+    USER ||--o{ APPLICATION : "brand receives"
+    USER {
+        int id PK
+        string username
+        string role "creator or brand"
+        string niche
+        string categories
+        int followers
+        string avatar_url
+    }
+    POST {
+        int id PK
+        int user_id FK
+        datetime timestamp
+        string media_type
+        string content_type
+        string caption
+        int reach
+        int saves
+        int shares
+        string image_url
+    }
+    POST_SNAPSHOT {
+        int id PK
+        int post_id FK
+        datetime taken_at
+        int reach
+        int saves
+    }
+    ACCOUNT_SNAPSHOT {
+        int id PK
+        int user_id FK
+        date day
+        int followers
+        int reach
+    }
+    PLAN_ITEM {
+        int id PK
+        int user_id FK
+        string title
+        date date
+        int hour
+    }
+    MEMORY {
+        int id PK
+        int user_id FK
+        string key
+        string text
+        string source "learned outcome feedback correction"
+        string confidence
+    }
+    APPLICATION {
+        int id PK
+        int creator_id FK
+        int brand_id FK
+        string status
+        int fit
+        int outcome "brand rating 1-5"
+    }
+    AUDIENCE {
+        int id PK
+        int user_id FK
+        string ages
+        string cities
+        string online_hours
+    }
+    FEEDBACK {
+        int id PK
+        int user_id FK
+        string kind
+        string action "accept or skip"
+    }
+    ACTION_LOG {
+        int id PK
+        int user_id FK
+        string action
+        string reason
+    }
