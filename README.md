@@ -215,3 +215,5 @@ docs/model_evaluation.txt
 ## Deploy
 
 Push to GitHub. On Render choose **New → Blueprint**, and `render.yaml` creates the web app, a Postgres database and the two cron jobs. Put your keys in the `signl-env` environment group.
+
+deployed link: https://signl-hosted.onrender.com
