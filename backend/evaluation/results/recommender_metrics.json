@@ -1,0 +1,58 @@
+{
+  "accounts_evaluated": 4,
+  "mean_test_lift_in_top3_slots": 1.2198,
+  "mean_test_lift_outside_top3_slots": 1.0888,
+  "slot_recommendation_gain_pct": 12.04,
+  "mean_test_lift_with_boost_hashtags": 1.1064,
+  "mean_test_lift_with_generic_hashtags": 1.098,
+  "per_account": [
+    {
+      "username": "synthetic_creator_1",
+      "n_train": 143,
+      "n_test": 36,
+      "top3_recommended_slots": [
+        "Sun 9pm\u201312am",
+        "Sun 12am\u20133am",
+        "Tue 3am\u20136am"
+      ],
+      "realized_lift_top3_slots": 1.282,
+      "realized_lift_other_slots": 1.071
+    },
+    {
+      "username": "synthetic_creator_2",
+      "n_train": 350,
+      "n_test": 88,
+      "top3_recommended_slots": [
+        "Mon 12am\u20133am",
+        "Sat 9pm\u201312am",
+        "Sun 9pm\u201312am"
+      ],
+      "realized_lift_top3_slots": 1.23,
+      "realized_lift_other_slots": 1.067
+    },
+    {
+      "username": "synthetic_creator_3",
+      "n_train": 364,
+      "n_test": 91,
+      "top3_recommended_slots": [
+        "Sun 9pm\u201312am",
+        "Fri 6pm\u20139pm",
+        "Sat 9pm\u201312am"
+      ],
+      "realized_lift_top3_slots": 0.827,
+      "realized_lift_other_slots": 1.103
+    },
+    {
+      "username": "synthetic_creator_4",
+      "n_train": 1088,
+      "n_test": 272,
+      "top3_recommended_slots": [
+        "Mon 12am\u20133am",
+        "Sun 12am\u20133am",
+        "Fri 9pm\u201312am"
+      ],
+      "realized_lift_top3_slots": 1.54,
+      "realized_lift_other_slots": 1.114
+    }
+  ]
+}

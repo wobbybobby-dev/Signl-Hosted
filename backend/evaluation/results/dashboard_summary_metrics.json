@@ -1,0 +1,97 @@
+{
+  "section_1_content_classifier": {
+    "accuracy": 0.762,
+    "macro_f1": 0.7639,
+    "per_class": {
+      "behind_the_scenes": {
+        "precision": 0.886,
+        "recall": 0.805,
+        "f1": 0.843,
+        "support": 87
+      },
+      "tutorial": {
+        "precision": 0.52,
+        "recall": 0.869,
+        "f1": 0.65,
+        "support": 107
+      },
+      "list": {
+        "precision": 0.833,
+        "recall": 0.449,
+        "f1": 0.584,
+        "support": 89
+      },
+      "announcement": {
+        "precision": 0.728,
+        "recall": 0.827,
+        "f1": 0.775,
+        "support": 81
+      },
+      "showcase": {
+        "precision": 0.857,
+        "recall": 0.796,
+        "f1": 0.826,
+        "support": 113
+      },
+      "story": {
+        "precision": 0.838,
+        "recall": 0.741,
+        "f1": 0.787,
+        "support": 112
+      },
+      "humor": {
+        "precision": 0.952,
+        "recall": 0.823,
+        "f1": 0.883,
+        "support": 96
+      }
+    }
+  },
+  "section_2_growth_forecasting": {
+    "mean_7d_mae": {
+      "naive": 36.78,
+      "trend": 44.98,
+      "lstm": 69.4
+    },
+    "mean_7d_rmse": {
+      "naive": 43.39,
+      "trend": 53.07,
+      "lstm": 81.89
+    }
+  },
+  "section_3_performance_predictor": {
+    "reach": {
+      "log_mae": 0.333,
+      "baseline_log_mae": 0.3788,
+      "typical_error_pct": 39.5,
+      "baseline_error_pct": 46.1,
+      "r2_log_lift": 0.2488
+    },
+    "saves": {
+      "log_mae": 0.5686,
+      "baseline_log_mae": 0.5765,
+      "typical_error_pct": 76.6,
+      "baseline_error_pct": 78.0,
+      "r2_log_lift": 0.029
+    },
+    "shares": {
+      "log_mae": 0.6711,
+      "baseline_log_mae": 0.7366,
+      "typical_error_pct": 95.6,
+      "baseline_error_pct": 108.9,
+      "r2_log_lift": 0.1591
+    }
+  },
+  "section_4_cover_scorer": {
+    "total_images": 60,
+    "test_images": 12,
+    "eval": {
+      "mae": 0.052,
+      "baseline_mae": 0.39,
+      "typical_error_pct": 5,
+      "baseline_error_pct": 48,
+      "beats_baseline": true,
+      "pair_order_accuracy": 98
+    }
+  }
+}

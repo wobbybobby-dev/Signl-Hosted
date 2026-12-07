@@ -1,0 +1,27 @@
+{
+  "total_posts": 2432,
+  "classifier_mode": "trained",
+  "rule_matched_posts": 604,
+  "rule_matched_by_class": {
+    "behind_the_scenes": 174,
+    "humor": 168,
+    "tutorial": 262
+  },
+  "predicted_distribution": {
+    "behind_the_scenes": 286,
+    "tutorial": 1716,
+    "list": 0,
+    "announcement": 0,
+    "showcase": 0,
+    "story": 0,
+    "humor": 430
+  },
+  "mean_prediction_confidence": 0.7121,
+  "hook_detection_counts": {
+    "question": 0,
+    "save_prompt": 0,
+    "share_prompt": 0,
+    "comment_prompt": 0,
+    "number_hook": 202
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "torch_lstm_enabled": true,
+  "accounts_evaluated": 4,
+  "followers_beats_naive_count": 3,
+  "followers_beats_naive_rate": 0.75,
+  "followers_winner_counts": {
+    "lstm": 1,
+    "trend": 2,
+    "naive": 1
+  },
+  "reach_winner_counts": {
+    "naive": 3,
+    "trend": 1
+  },
+  "mean_7d_backtest_mae_followers": {
+    "naive": 36.78,
+    "trend": 44.98,
+    "lstm": 69.4
+  },
+  "mean_7d_backtest_error_pct_followers": {
+    "naive": 0.427,
+    "trend": 0.503,
+    "lstm": 0.795
+  }
+}

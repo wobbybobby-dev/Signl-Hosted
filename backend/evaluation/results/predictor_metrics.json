@@ -1,0 +1,94 @@
+{
+  "chronological_80_20_split": {
+    "n_train": 1945,
+    "n_test": 487,
+    "metrics": {
+      "reach": {
+        "log_mae": 0.333,
+        "baseline_log_mae": 0.3788,
+        "log_rmse": 0.4115,
+        "r2_log_lift": 0.2488,
+        "typical_error_pct": 39.5,
+        "baseline_error_pct": 46.1,
+        "mae_reduction_pct": 12.1
+      },
+      "saves": {
+        "log_mae": 0.5686,
+        "baseline_log_mae": 0.5765,
+        "log_rmse": 0.7055,
+        "r2_log_lift": 0.029,
+        "typical_error_pct": 76.6,
+        "baseline_error_pct": 78.0,
+        "mae_reduction_pct": 1.4
+      },
+      "shares": {
+        "log_mae": 0.6711,
+        "baseline_log_mae": 0.7366,
+        "log_rmse": 0.8277,
+        "r2_log_lift": 0.1591,
+        "typical_error_pct": 95.6,
+        "baseline_error_pct": 108.9,
+        "mae_reduction_pct": 8.9
+      }
+    }
+  },
+  "cross_dataset_validation": {
+    "n_train": 1072,
+    "n_test": 1360,
+    "metrics": {
+      "reach": {
+        "log_mae": 0.3204,
+        "baseline_log_mae": 0.3698,
+        "log_rmse": 0.4047,
+        "r2_log_lift": 0.2307,
+        "typical_error_pct": 37.8,
+        "baseline_error_pct": 44.7,
+        "mae_reduction_pct": 13.3
+      },
+      "saves": {
+        "log_mae": 0.5432,
+        "baseline_log_mae": 0.5275,
+        "log_rmse": 0.6727,
+        "r2_log_lift": -0.0554,
+        "typical_error_pct": 72.2,
+        "baseline_error_pct": 69.5,
+        "mae_reduction_pct": -3.0
+      },
+      "shares": {
+        "log_mae": 0.7,
+        "baseline_log_mae": 0.7597,
+        "log_rmse": 0.8634,
+        "r2_log_lift": 0.1476,
+        "typical_error_pct": 101.4,
+        "baseline_error_pct": 113.8,
+        "mae_reduction_pct": 7.9
+      }
+    }
+  },
+  "per_account_summary": {
+    "synthetic_creator_1": {
+      "n_posts": 179,
+      "reach_err_pct": 47.4,
+      "saves_err_pct": 100.8,
+      "shares_err_pct": 122.2
+    },
+    "synthetic_creator_2": {
+      "n_posts": 438,
+      "reach_err_pct": 42.2,
+      "saves_err_pct": 80.6,
+      "shares_err_pct": 103.3
+    },
+    "synthetic_creator_3": {
+      "n_posts": 455,
+      "reach_err_pct": 39.4,
+      "saves_err_pct": 76.9,
+      "shares_err_pct": 90.3
+    },
+    "synthetic_creator_4": {
+      "n_posts": 1360,
+      "reach_err_pct": 41.0,
+      "saves_err_pct": 80.3,
+      "shares_err_pct": 103.8
+    }
+  }
+}

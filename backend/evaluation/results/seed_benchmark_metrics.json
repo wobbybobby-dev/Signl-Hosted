@@ -1,0 +1,157 @@
+{
+  "seed_value": 21,
+  "total_seeded_posts": 685,
+  "content_classifier_ground_truth": {
+    "overall_accuracy": 0.7664,
+    "unruled_generalization_accuracy": 0.2525,
+    "macro_f1": 0.7695,
+    "chance_baseline": 0.1429
+  },
+  "recommender_planted_slot_recovery": {
+    "mean_top3_recall_across_creators": 0.0,
+    "random_top3_baseline": 0.0536,
+    "per_creator": {
+      "stagelight.sessions": {
+        "planted_slots": [
+          "day=3, hour=6",
+          "day=4, hour=6"
+        ],
+        "top3_recommended": [
+          "Fri 6pm\u20139pm",
+          "Sat 6pm\u20139pm",
+          "Sat 9am\u201312pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "spiceroute.kitchen": {
+        "planted_slots": [
+          "day=5, hour=4",
+          "day=4, hour=6"
+        ],
+        "top3_recommended": [
+          "Sun 6pm\u20139pm",
+          "Wed 6pm\u20139pm",
+          "Fri 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "tiffin.tales": {
+        "planted_slots": [
+          "day=2, hour=4"
+        ],
+        "top3_recommended": [
+          "Sat 6pm\u20139pm",
+          "Wed 6pm\u20139pm",
+          "Thu 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "liftwith.meera": {
+        "planted_slots": [
+          "day=0, hour=2",
+          "day=2, hour=6"
+        ],
+        "top3_recommended": [
+          "Sat 6am\u20139am",
+          "Sat 9pm\u201312am",
+          "Sat 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "bytesized.dev": {
+        "planted_slots": [
+          "day=1, hour=7",
+          "day=5, hour=3"
+        ],
+        "top3_recommended": [
+          "Sat 9pm\u201312am",
+          "Mon 9pm\u201312am",
+          "Thu 9am\u201312pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "thrift.and.thread": {
+        "planted_slots": [
+          "day=6, hour=5"
+        ],
+        "top3_recommended": [
+          "Sat 3pm\u20136pm",
+          "Sat 9am\u201312pm",
+          "Sat 9pm\u201312am"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "offbeat.trails": {
+        "planted_slots": [
+          "day=4, hour=6"
+        ],
+        "top3_recommended": [
+          "Fri 6pm\u20139pm",
+          "Sat 6pm\u20139pm",
+          "Sun 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "clutch.kid.plays": {
+        "planted_slots": [
+          "day=5, hour=7"
+        ],
+        "top3_recommended": [
+          "Mon 9pm\u201312am",
+          "Wed 9pm\u201312am",
+          "Mon 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "dewdrop.skin": {
+        "planted_slots": [
+          "day=6, hour=3"
+        ],
+        "top3_recommended": [
+          "Sat 9am\u201312pm",
+          "Sat 9pm\u201312am",
+          "Mon 9am\u201312pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "raag.room": {
+        "planted_slots": [
+          "day=4, hour=6",
+          "day=5, hour=7"
+        ],
+        "top3_recommended": [
+          "Sat 6pm\u20139pm",
+          "Sat 9pm\u201312am",
+          "Sat 12pm\u20133pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "basement.beats": {
+        "planted_slots": [
+          "day=3, hour=6"
+        ],
+        "top3_recommended": [
+          "Wed 9pm\u201312am",
+          "Wed 6pm\u20139pm",
+          "Sun 3pm\u20136pm"
+        ],
+        "planted_slot_recall": 0.0
+      },
+      "notes.by.aarav": {
+        "planted_slots": [
+          "day=0, hour=7"
+        ],
+        "top3_recommended": [
+          "Tue 9pm\u201312am",
+          "Sat 9pm\u201312am",
+          "Tue 6pm\u20139pm"
+        ],
+        "planted_slot_recall": 0.0
+      }
+    }
+  },
+  "forecast_seeded_creators": {
+    "creators_evaluated": 12,
+    "beats_naive_baseline_count": 10
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "files_processed": 4,
+  "total_raw_rows": 2700,
+  "total_clean_rows": 2432,
+  "per_file": [
+    {
+      "file": "synthetic_batch_1.csv",
+      "raw_rows": 200,
+      "clean_rows": 179,
+      "dropped_pre_business_rows": 21,
+      "inferred_niche": "food"
+    },
+    {
+      "file": "synthetic_batch_2.csv",
+      "raw_rows": 500,
+      "clean_rows": 438,
+      "dropped_pre_business_rows": 62,
+      "inferred_niche": "food"
+    },
+    {
+      "file": "synthetic_batch_3.csv",
+      "raw_rows": 500,
+      "clean_rows": 455,
+      "dropped_pre_business_rows": 45,
+      "inferred_niche": "food"
+    },
+    {
+      "file": "synthetic_batch_4.csv",
+      "raw_rows": 1500,
+      "clean_rows": 1360,
+      "dropped_pre_business_rows": 140,
+      "inferred_niche": "food"
+    }
+  ]
+}
